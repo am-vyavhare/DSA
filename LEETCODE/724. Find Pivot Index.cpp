@@ -50,10 +50,8 @@ public:
     int pivot = -1;
     for(int i = 0; i < size; i++){
         int rightSum = total - leftSum - nums[i];
-        if(leftSum == rightSum && (leftSum+rightSum+nums[i]) == total){
-            //is sucb element is present then break the loop
-            pivot = i;
-            break;
+        if(leftSum == rightSum){
+            return i;
         }
         leftSum += nums[i];
     }
